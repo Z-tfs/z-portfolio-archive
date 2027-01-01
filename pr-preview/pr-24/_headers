@@ -1,7 +1,0 @@
-# Cloudflare 用的设置。文件名带编号，内容变了名字也会变，可以一直缓存。
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-/edit/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-/edit/*
-  X-Robots-Tag: noindex
