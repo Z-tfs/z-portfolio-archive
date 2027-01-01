@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lucid — Z&#39;s Place</title><meta name="description" content="Identity for a library of dreams that brings people back together after the pandemic."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://z-tfs.github.io/z-portfolio-archive/pr-preview/pr-30/en/work/lucid/"><link rel="alternate" hreflang="en" href="https://z-tfs.github.io/z-portfolio-archive/pr-preview/pr-30/en/work/lucid/"><link rel="alternate" hreflang="zh-Hans" href="https://z-tfs.github.io/z-portfolio-archive/pr-preview/pr-30/zh/work/lucid/"><link rel="alternate" hreflang="x-default" href="https://z-tfs.github.io/z-portfolio-archive/pr-preview/pr-30/en/work/lucid/"><link rel="icon" href="/z-portfolio-archive/pr-preview/pr-30/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/z-portfolio-archive/pr-preview/pr-30/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Z's Place"><meta property="og:title" content="Lucid — Z's Place"><meta property="og:description" content="Identity for a library of dreams that brings people back together after the pandemic."><meta property="og:url" content="https://z-tfs.github.io/z-portfolio-archive/pr-preview/pr-30/en/work/lucid/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://z-tfs.github.io/z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_16gbGa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Lucid — Z's Place"><meta name="twitter:card" content="summary_large_image"><!-- Out of Office 模式：在首帧前恢复本次会话的开关状态，避免闪烁 --><script>
+      try {
+        if (sessionStorage.getItem('mode') === 'surprise') {
+          document.documentElement.dataset.mode = 'surprise';
+        }
+      } catch (e) {}
+    </script><!-- 从其他页面开始的会话，视为已经看过开场 --><script>
+          try {
+            sessionStorage.setItem('opening', 'seen');
+          } catch (e) {}
+        </script><script>
+  (() => {
+    if (!('onpagereveal' in window)) return;
+    const root = document.documentElement;
+    const slugOf = (url) => (url ? new URL(url).pathname.match(/\/work\/([^/]+)\/$/)?.[1] : undefined);
+    // 只用看得见的东西，不然会从屏幕外飞进来
+    const seen = (el) => {
+      const r = el?.getBoundingClientRect();
+      return r && r.width && r.bottom > 0 && r.top < innerHeight ? el : null;
+    };
+    let named = [];
+    const name = (el, value) => {
+      if (!el) return;
+      el.style.viewTransitionName = value;
+      named.push(el);
+    };
+    const clear = () => {
+      named.forEach((el) => (el.style.viewTransitionName = ''));
+      named = [];
+    };
+    // Index 里代表某个作品的东西：看得见的封面，没有就用整行
+    const inIndex = (slug, rowToo) => {
+      const all = (s) => [...document.querySelectorAll(`[data-index] [data-slug="${slug}"] ${s}`)];
+      const row = document.querySelector(`[data-index] tr[data-slug="${slug}"]`);
+      return all('img').find(seen) ?? (rowToo ? seen(row) : null);
+    };
+    const mark = (slug, rowToo) => {
+      name([...document.querySelectorAll('.site-header')].find(seen), 'site-header');
+      if (!slug) return;
+      if (document.querySelector('[data-index]')) name(inIndex(slug, rowToo), 'cover');
+      else {
+        name(seen(document.querySelector('[data-opening-image] img, [data-opening-image] video')), 'cover');
+        name(seen(document.querySelector('[data-opening-image] ~ h1')), 'work-title');
+      }
+    };
+    const office = () => root.dataset.mode === 'surprise';
+
+    addEventListener('pageswap', (e) => {
+      const motion = e.viewTransition;
+      if (!motion) return;
+      if (office()) return motion.skipTransition();
+      clear();
+      const from = slugOf(location.href);
+      const to = slugOf(e.activation?.entry?.url);
+      let turn = '';
+      if (from && to) {
+        const link = [...document.querySelectorAll('.prev-next a')].find((a) => slugOf(a.href) === to);
+        turn = link ? (link.rel === 'next' ? 'next' : 'previous') : '';
+      }
+      try {
+        sessionStorage.setItem('turn', turn);
+      } catch {}
+      mark(from && to ? undefined : (from ?? to), false);
+      motion.finished.finally(clear);
+    });
+
+    addEventListener('pagereveal', (e) => {
+      const motion = e.viewTransition;
+      if (!motion) return;
+      if (office()) return motion.skipTransition();
+      clear();
+      const from = slugOf(navigation.activation?.from?.url);
+      const to = slugOf(location.href);
+      // 新打开的 Index 这时还没滚到位置，先滚过去才找得到那一行
+      if (from && navigation.activation.navigationType !== 'traverse' && location.hash === '#index') document.getElementById('index')?.scrollIntoView({ behavior: 'instant' });
+      let turn = '';
+      try {
+        turn = sessionStorage.getItem('turn') ?? '';
+      } catch {}
+      if (from && to && turn) motion.types?.add(turn);
+      mark(from && to ? undefined : (from ?? to), true);
+      motion.finished.finally(clear);
+    });
+  })();
+</script><!-- 换页时等开场（或目录）读完再显示，过渡才找得到对应的图片 --><link rel="expect" href="#work-start" blocking="render"><link rel="stylesheet" href="/z-portfolio-archive/pr-preview/pr-30/assets/Base.DUgGpcDv.css"><link rel="stylesheet" href="/z-portfolio-archive/pr-preview/pr-30/assets/_slug_.LrtnlLPI.css"><style>.r-layer{z-index:62;pointer-events:none;position:fixed;inset:0;overflow:hidden}.r-top{z-index:80}.r-layer>.o-window{pointer-events:auto}.r-layer .o-window{cursor:grab;touch-action:none;user-select:none}.r-rabbit{width:234px;height:210px;position:absolute;top:0;left:0}.r-rabbit[hidden],.r-loot[hidden]{display:none}.r-rabbit canvas{transform-origin:114px 0;width:100%;height:100%;image-rendering:pixelated;display:block}.r-rabbit i{pointer-events:auto;cursor:grab;touch-action:none;width:104px;height:102px;position:absolute;top:88px;left:62px}.r-rabbit.r-ears i{cursor:pointer;width:150px;height:190px;top:0;left:40px}.r-carrot{box-sizing:content-box;pointer-events:auto;cursor:grab;touch-action:none;image-rendering:pixelated;padding:14px;position:absolute;top:0;left:0}.r-dust{background:var(--o-light);outline:1px solid var(--bg);position:absolute}.r-loot{width:33px;height:42px;image-rendering:pixelated;position:absolute;top:0;left:0}.r-heart{width:21px;height:18px;image-rendering:pixelated;position:absolute}html.r-hold,html.r-hold *{cursor:grabbing!important}html.r-stolen,html.r-stolen *{cursor:none!important}.r-say p span{display:block}.r-say p .r-gap{margin-top:.7em}.r-say button[hidden]{display:none}.r-say{grid-template-columns:39px 1fr}.r-head{width:39px;height:36px;image-rendering:pixelated;display:block}
+video[data-astro-cid-kcp27dyr]{display:block}
+</style><style>.row[data-astro-cid-icvr3q5l]{column-gap:var(--gutter);padding-inline:var(--pad);margin-top:calc(var(--top) * 100vw / 1440);grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;display:grid}@media (width<=760px){.row[data-astro-cid-icvr3q5l]{margin-top:calc(var(--phone-top) * 100vw / 390);column-gap:8px}}.place[data-astro-cid-563kkrn5]{--edge:calc(var(--pad) + var(--page-margin) + 1px);--bleed-left:calc(var(--left) * var(--edge));grid-column:var(--at);align-self:var(--align);min-width:0;margin-top:calc(var(--shift) * 100vw / 1440);margin-bottom:calc(var(--hang) * -100vw / 1440);margin-left:calc(-1 * var(--bleed-left));margin-right:calc(-1 * var(--right) * var(--edge));grid-row:1;position:relative}.lifted[data-astro-cid-563kkrn5]{z-index:1}.over[data-astro-cid-563kkrn5]{z-index:2}@media (width>=761px){.stick[data-astro-cid-563kkrn5]{position:sticky;top:120px}}@media (width<=760px){.place[data-astro-cid-563kkrn5]{--bleed-left:calc(var(--phone-left) * var(--edge));grid-column:var(--phone);margin-top:calc(var(--phone-shift) * 100vw / 390);margin-bottom:0;margin-right:calc(-1 * var(--phone-right) * var(--edge));grid-row:auto}}.film[data-astro-cid-vlunooed]{width:fit-content;max-width:100%;position:relative}.film[data-astro-cid-vlunooed] video[data-astro-cid-vlunooed]{max-width:100%;height:auto;display:block}.film[data-astro-cid-vlunooed] button[data-astro-cid-vlunooed]{font-family:var(--font-display);font-size:var(--fs-sub);cursor:pointer;justify-content:center;align-items:center;padding:0;line-height:1.2;display:flex;position:absolute;inset:0}.film[data-astro-cid-vlunooed] button[data-astro-cid-vlunooed][hidden]{display:none}.film[data-astro-cid-vlunooed] button[data-astro-cid-vlunooed] span[data-astro-cid-vlunooed]{background:var(--bg);color:var(--text-1);padding:18px 32px}.film[data-astro-cid-vlunooed] button[data-astro-cid-vlunooed]:hover span[data-astro-cid-vlunooed],.film[data-astro-cid-vlunooed] button[data-astro-cid-vlunooed]:focus-visible span[data-astro-cid-vlunooed]{background:var(--invert-bg);color:var(--invert-fg)}figure[data-astro-cid-b3zjniq2]{margin:0}figure[data-astro-cid-b3zjniq2] img,figure[data-astro-cid-b3zjniq2] video{width:100%;height:auto;display:block}figure[data-astro-cid-b3zjniq2] .film{width:100%}figcaption[data-astro-cid-b3zjniq2]{padding:10px 0 0 var(--bleed-left)}
+</style></head><body><div class="frame"><header class="site-header" data-astro-cid-nen7h5rs><a class="site-name" href="/z-portfolio-archive/pr-preview/pr-30/en/" data-astro-cid-nen7h5rs>Z&#39;s Place</a><button type="button" class="surprise-toggle" aria-pressed="false" data-surprise-toggle data-astro-cid-nen7h5rs><span data-astro-cid-m7uksl6g>Out of Office</span><span class="state" aria-hidden="true" data-astro-cid-m7uksl6g><b class="on" data-astro-cid-m7uksl6g>On</b><i data-astro-cid-m7uksl6g>/</i><b class="off" data-astro-cid-m7uksl6g>Off</b></span></button><nav class="main-nav" aria-label="Main" data-astro-cid-nen7h5rs><a class="place" href="/z-portfolio-archive/pr-preview/pr-30/en/#index" aria-label="002 / 011, Back to Index" data-back data-astro-cid-nen7h5rs>002 <span data-astro-cid-nen7h5rs>/ 011</span></a><a href="/z-portfolio-archive/pr-preview/pr-30/en/#index" data-astro-cid-nen7h5rs>→ Index</a><a href="/z-portfolio-archive/pr-preview/pr-30/en/info/" data-astro-cid-nen7h5rs>→ Information</a><a href="/z-portfolio-archive/pr-preview/pr-30/en/info/#contact" data-astro-cid-nen7h5rs>→ Contact</a></nav><nav class="lang-switch" aria-label="Language" data-astro-cid-nen7h5rs><span aria-current="true" data-astro-cid-nen7h5rs>EN</span> / <a href="/z-portfolio-archive/pr-preview/pr-30/zh/work/lucid/" hreflang="zh" lang="zh" data-astro-cid-nen7h5rs>中</a></nav></header><script type="module">var e=document.querySelectorAll(`[data-surprise-toggle]`),t=document.documentElement,n=()=>e.forEach(e=>e.setAttribute(`aria-pressed`,String(t.dataset.mode===`surprise`)));n();var r=()=>{let e=t.dataset.mode!==`surprise`;e?t.dataset.mode=`surprise`:delete t.dataset.mode;try{sessionStorage.setItem(`mode`,e?`surprise`:`default`)}catch{}n()};e.forEach(e=>e.addEventListener(`click`,r));var i=24,a=document.getElementById(`index`),o=document.querySelector(`.site-header.floating`)??document.querySelector(`.site-header`),s=scrollY,c=0;function l(){if(!o)return;let e=scrollY-s;s=scrollY,c=e<0?c-e:e>0?0:c;let n=o.classList.contains(`floating`),r=o.offsetHeight;if(n&&a){let e=a.querySelector(`h2`).getBoundingClientRect();if(a.getBoundingClientRect().top>30||e.top<r&&e.bottom>0)return o.toggleAttribute(`data-away`,!0)}else if(scrollY<=r)return o.toggleAttribute(`data-away`,!1);!n&&scrollY+innerHeight>=t.scrollHeight-2||c>i?o.toggleAttribute(`data-away`,!1):e>0&&o.toggleAttribute(`data-away`,!0)}addEventListener(`scroll`,l,{passive:!0}),document.querySelector(`[data-back]`)?.addEventListener(`click`,e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=window.navigation,n=e.currentTarget.pathname,r=t?.currentEntry?.index??0,i=t?.entries().findLast(e=>e.index<r&&e.url&&new URL(e.url).pathname===n);t&&i&&(e.preventDefault(),t.traverseTo(i.key))});</script><main><article data-regular data-astro-cid-54vtyr7e><div class="opening free" style="--focus:50% 50%;--size:17vw;--phone-size:30vw;--hang:0;--room:0;--img-x:58;--img-w:42;--img-top:0;--phone-img-x:30;--phone-img-w:70;--phone-img-top:32" data-astro-cid-a2jfhgk2><figure data-opening-image data-astro-cid-a2jfhgk2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/09.DHLbNhTc_Z21fJH8.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/09.DHLbNhTc_2rrSo0.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/09.DHLbNhTc_1Cnzoe.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/09.DHLbNhTc_1tvTok.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/09.DHLbNhTc_Z21fJH8.webp 2000w" alt="Lucid exhibition poster lying in sunlight by a yellow shutter" sizes="(max-width: 760px) 100vw, 42vw" loading="eager" fetchpriority="high" data-astro-cid-a2jfhgk2="true" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="2000" height="3000"><figcaption data-astro-cid-a2jfhgk2></figcaption></figure><h1 aria-label="Lucid" data-astro-cid-a2jfhgk2><span aria-hidden="true" style="--x:2.5;--phone-x:3;--y:22;--phone-y:4" data-astro-cid-a2jfhgk2>Lucid</span></h1></div><dl class="meta" id="work-start" data-astro-cid-54vtyr7e><div data-astro-cid-54vtyr7e><dt data-astro-cid-54vtyr7e>ID</dt><dd data-astro-cid-54vtyr7e>002</dd></div><div data-field="year" data-astro-cid-54vtyr7e><dt data-astro-cid-54vtyr7e>Year</dt><dd data-astro-cid-54vtyr7e>2022</dd></div><div data-field="type" data-astro-cid-54vtyr7e><dt data-astro-cid-54vtyr7e>Type</dt><dd data-astro-cid-54vtyr7e><a href="/z-portfolio-archive/pr-preview/pr-30/en/?type=identity#index" data-astro-cid-54vtyr7e>Identity</a>, <a href="/z-portfolio-archive/pr-preview/pr-30/en/?type=motion#index" data-astro-cid-54vtyr7e>Motion</a></dd></div><div data-field="tools" data-astro-cid-54vtyr7e><dt data-astro-cid-54vtyr7e>Tools</dt><dd data-astro-cid-54vtyr7e><a href="/z-portfolio-archive/pr-preview/pr-30/en/?tools=illustrator#index" data-astro-cid-54vtyr7e>Illustrator</a>, <a href="/z-portfolio-archive/pr-preview/pr-30/en/?tools=photoshop#index" data-astro-cid-54vtyr7e>Photoshop</a>, <a href="/z-portfolio-archive/pr-preview/pr-30/en/?tools=after-effects#index" data-astro-cid-54vtyr7e>After Effects</a></dd></div></dl><div class="body" data-astro-cid-54vtyr7e><div class="row" style="--top:70;--phone-top:70" data-astro-cid-icvr3q5l><div class="place" style="--at:1/5;--phone:1/12;--shift:0;--phone-shift:0;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:end" data-astro-cid-563kkrn5><div class="bi" lang="en">In Lucid, the library of dreams, our mission is to bring the community back together in this post-⁠epidemic⁠ ⁠era.</div></div><div class="place" style="--at:5/13;--phone:2/13;--shift:0;--phone-shift:30;--hang:0;--left:0;--right:1;--phone-left:0;--phone-right:1;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_Z253h9A.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_1egtFU.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_1owThY.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_Z1gSmg8.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_Z11yqc8.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/00.D-kOkY2U_Z253h9A.webp 2000w" alt="Pile of white cards with the Lucid logo" sizes="(max-width: 760px) 96vw, 71vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="2000" height="1333"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div></div>
+<div class="row" style="--top:110;--phone-top:70" data-astro-cid-icvr3q5l><div class="place" style="--at:2/5;--phone:1/8;--shift:0;--phone-shift:0;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><video data-loop muted loop playsinline preload="none" poster="/z-portfolio-archive/pr-preview/pr-30/assets/05.DzaZT43h_ZyKfsy.webp" width="810" height="1242" aria-label="Animated workshop poster with large serif type and thin curved lines" data-astro-cid-kcp27dyr><source src="/z-portfolio-archive/pr-preview/pr-30/assets/05.CTgVbrre.webm" type="video/webm" data-astro-cid-kcp27dyr><source src="/z-portfolio-archive/pr-preview/pr-30/assets/05.CE4UheC7.mp4" type="video/mp4" data-astro-cid-kcp27dyr></video><script type="module">var e=matchMedia(`(prefers-reduced-motion: reduce)`),t=new IntersectionObserver(t=>{for(let{target:n,isIntersecting:r}of t){let t=n;r&&!e.matches?t.play().catch(()=>{}):t.pause()}});document.querySelectorAll(`video[data-loop]`).forEach(e=>t.observe(e));</script><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div><div class="place lifted" style="--at:6/9;--phone:6/13;--shift:130;--phone-shift:-60;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><video data-loop muted loop playsinline preload="none" poster="/z-portfolio-archive/pr-preview/pr-30/assets/06.xgzx0hJH_2wj30N.webp" width="810" height="1242" aria-label="Animated gift shop poster with repeated lines of type" data-astro-cid-kcp27dyr><source src="/z-portfolio-archive/pr-preview/pr-30/assets/06.BOyTiu3m.webm" type="video/webm" data-astro-cid-kcp27dyr><source src="/z-portfolio-archive/pr-preview/pr-30/assets/06.Dtm8u_pu.mp4" type="video/mp4" data-astro-cid-kcp27dyr></video><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div><div class="place" style="--at:9/13;--phone:1/11;--shift:0;--phone-shift:50;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:center" data-astro-cid-563kkrn5><div class="bi" lang="en">Dreams are the thread that leads people to communicate, explore and learn new ways of artistic⁠ ⁠expression.</div></div></div>
+<div class="row" style="--top:110;--phone-top:80" data-astro-cid-icvr3q5l><div class="place" style="--at:1/13;--phone:1/13;--shift:0;--phone-shift:0;--hang:0;--left:1;--right:1;--phone-left:1;--phone-right:1;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/03.BMQh-Iz2_1Jx4lJ.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/03.BMQh-Iz2_ZPmRcf.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/03.BMQh-Iz2_1OzGTd.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/03.BMQh-Iz2_Z2haQmB.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/03.BMQh-Iz2_Z2ndGN5.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/03.BMQh-Iz2_1Jx4lJ.webp 2000w" alt="Colourful Lucid stickers piled on grey concrete" sizes="(max-width: 760px) 100vw, 100vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="2000" height="1426"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div></div>
+<div class="row" style="--top:0;--phone-top:0" data-astro-cid-icvr3q5l><div class="place" style="--at:1/7;--phone:1/12;--shift:90;--phone-shift:50;--hang:0;--left:1;--right:0;--phone-left:1;--phone-right:0;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/02.uegn9rdK_1eYhgV.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/02.uegn9rdK_lLESK.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/02.uegn9rdK_w35uO.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/02.uegn9rdK_239cao.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/02.uegn9rdK_2it8eo.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/02.uegn9rdK_1eYhgV.webp 2000w" alt="Lucid stationery: cards, bookmark and letterhead" sizes="(max-width: 760px) 96vw, 54vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="2000" height="1333"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div><div class="place lifted" style="--at:8/12;--phone:5/13;--shift:-200;--phone-shift:-40;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/08.DXgb04Oi_Z1Y5FxN.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/08.DXgb04Oi_uvSBa.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/08.DXgb04Oi_Z1IK3XX.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/08.DXgb04Oi_ZVdsNo.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/08.DXgb04Oi_Z1558Ni.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/08.DXgb04Oi_Z1Y5FxN.webp 1840w" alt="Two exhibition tickets with collage shapes" sizes="(max-width: 760px) 71vw, 38vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="1840" height="2760"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div></div>
+<div class="row" style="--top:100;--phone-top:70" data-astro-cid-icvr3q5l><div class="place" style="--at:1/10;--phone:1/13;--shift:0;--phone-shift:0;--hang:0;--left:1;--right:0;--phone-left:1;--phone-right:1;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/04.ZNaOdl0n_Z27QTsU.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/04.ZNaOdl0n_Zy1NhB.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/04.ZNaOdl0n_2ly4ub.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/04.ZNaOdl0n_ZpNG2q.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/04.ZNaOdl0n_Z1yPE8f.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/04.ZNaOdl0n_Z27QTsU.webp 2000w" alt="Portrait with coloured shapes next to a workshop poster in a window" sizes="(max-width: 760px) 100vw, 79vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="2000" height="1125"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div></div>
+<div class="row" style="--top:0;--phone-top:0" data-astro-cid-icvr3q5l><div class="place" style="--at:5/13;--phone:2/13;--shift:50;--phone-shift:36;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:start" data-astro-cid-563kkrn5><div class="bi" lang="en">We unite people of any age and from any place, with all kinds of⁠ ⁠dreams.</div></div></div>
+<div class="row" style="--top:100;--phone-top:70" data-astro-cid-icvr3q5l><div class="place" style="--at:2/4;--phone:1/6;--shift:0;--phone-shift:0;--hang:0;--left:0;--right:0;--phone-left:0;--phone-right:0;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/07.BCzhqS0P_MXuSp.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/07.BCzhqS0P_2oDx9I.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/07.BCzhqS0P_MXuSp.webp 800w" alt="Membership card with a QR code on a phone" sizes="(max-width: 760px) 46vw, 21vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="800" height="1731"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div><div class="place" style="--at:5/13;--phone:2/13;--shift:70;--phone-shift:30;--hang:0;--left:0;--right:1;--phone-left:0;--phone-right:1;--align:start" data-astro-cid-563kkrn5><figure data-astro-cid-b3zjniq2><img src="/z-portfolio-archive/pr-preview/pr-30/assets/10.BugmMIKM_Z2dHnRs.webp" srcset="/z-portfolio-archive/pr-preview/pr-30/assets/10.BugmMIKM_yWRTH.webp 480w, /z-portfolio-archive/pr-preview/pr-30/assets/10.BugmMIKM_JeivL.webp 800w, /z-portfolio-archive/pr-preview/pr-30/assets/10.BugmMIKM_Z1pxsY0.webp 1200w, /z-portfolio-archive/pr-preview/pr-30/assets/10.BugmMIKM_Z1adwU0.webp 1600w, /z-portfolio-archive/pr-preview/pr-30/assets/10.BugmMIKM_Z2dHnRs.webp 2000w" alt="Row of Library of Dreams posters on a street wall" sizes="(max-width: 760px) 96vw, 71vw" data-astro-cid-b3zjniq2="true" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="2000" height="1333"><figcaption data-astro-cid-b3zjniq2></figcaption></figure></div></div></div><nav class="prev-next" aria-label="Work" data-astro-cid-54vtyr7e><a href="/z-portfolio-archive/pr-preview/pr-30/en/work/atelier/" rel="prev" data-id="001" data-astro-cid-54vtyr7e><small data-astro-cid-54vtyr7e>← Previous 001</small>Atelier</a><a href="/z-portfolio-archive/pr-preview/pr-30/en/work/z-shop/" rel="next" data-id="003" data-astro-cid-54vtyr7e><small data-astro-cid-54vtyr7e>Next 003 →</small>Z⁠ ⁠Shop</a></nav></article><div class="o-work" data-office-work data-garble="ä¸ºä¸€åº§â€œæ¢¦çš„å›¾ä¹¦é¦†â€è®¾è®¡çš„è§†è§‰è¯†åˆ«ï¼Œè®©äººä»¬åœ¨ç–«æƒ…ä¹‹åŽé‡æ–°èšåˆ°ä¸€èµ·ã€‚"><div class="office" data-office-root data-look="[&quot;You have been looking at {id} for a⁠ ⁠while.&quot;,&quot;Still looking at⁠ ⁠{id}.&quot;,&quot;It has not⁠ ⁠moved.&quot;,&quot;{id} is starting to notice⁠ ⁠you.&quot;,&quot;Fine. Take all the time you⁠ ⁠need.&quot;]"><div class="o-wall" aria-hidden="true"><div style="--wide: url(/z-portfolio-archive/pr-preview/pr-30/assets/wall-wide.Bu7oqxNl.png); --tall: url(/z-portfolio-archive/pr-preview/pr-30/assets/wall-tall.CmcSn-ZM.png)"></div></div><header class="o-header"><a class="o-name" href="/z-portfolio-archive/pr-preview/pr-30/en/">Z&#39;s Place</a><button type="button" class="o-btn o-toggle" aria-pressed="true" data-office-exit><span data-astro-cid-m7uksl6g>Out of Office</span><span class="state" aria-hidden="true" data-astro-cid-m7uksl6g><b class="on" data-astro-cid-m7uksl6g>On</b><i data-astro-cid-m7uksl6g>/</i><b class="off" data-astro-cid-m7uksl6g>Off</b></span></button><nav aria-label="Main"><a href="/z-portfolio-archive/pr-preview/pr-30/en/#index">→ Index</a><a href="/z-portfolio-archive/pr-preview/pr-30/en/info/">→ Information</a><a href="/z-portfolio-archive/pr-preview/pr-30/en/info/#contact">→ Contact</a></nav><span class="o-lang"><span aria-current="true">EN</span> / <a href="/z-portfolio-archive/pr-preview/pr-30/zh/work/lucid/" hreflang="zh" lang="zh">中</a></span></header><nav class="o-taskbar" aria-label="Index"><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/mixweight/" data-task="011">011 Mixweight</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/lines-of-control/" data-task="010">010 Lines of Control</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/prod-bldg/" data-task="009">009 Prod Bldg</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/somewhere-between-rotten-and-fresh/" data-task="008">008 Somewhere Between Rotten and Fresh</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/the-memeing-of-political-discourse/" data-task="007">007 The Memeing of Political Discourse</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/index-of-bars-in-nyc/" data-task="006">006 Index of Bars in NYC</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/lonely-new-york-city/" data-task="005">005 Lonely New York City</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/superstitious-designer/" data-task="004">004 A Poor Bilingual Superstitious Designer Pray For…</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/z-shop/" data-task="003">003 Z Shop</a><a class="o-btn is-on" href="/z-portfolio-archive/pr-preview/pr-30/en/work/lucid/" data-task="002" aria-current="page">002 Lucid</a><a class="o-btn" href="/z-portfolio-archive/pr-preview/pr-30/en/work/atelier/" data-task="001">001 Atelier</a><button type="button" class="o-btn o-blue" data-office-exit>Back to office</button></nav><!-- 空窗口。office.ts 和 rabbit.ts 都从这里复制 --><template data-window><div class="o-window"><div class="o-bar"><i></i><b></b><span></span><b></b><i class="z"></i><i class="m"></i></div><div class="o-body"></div></div></template><template data-invite data-say="[[&quot;Z is out of⁠ ⁠office.&quot;,&quot;Play with⁠ ⁠me?&quot;],[&quot;Z said back at⁠ ⁠five.&quot;,&quot;Did not say which⁠ ⁠day.&quot;],[&quot;I am in charge⁠ ⁠now.&quot;,&quot;Any⁠ ⁠questions?&quot;],[&quot;Nobody is⁠ ⁠watching.&quot;,&quot;Want to move⁠ ⁠things?&quot;]]" data-hint="[&quot;Drag me the⁠ ⁠carrot.&quot;,&quot;Hold to pick me⁠ ⁠up.&quot;,&quot;Rub my⁠ ⁠head.&quot;,&quot;Click and I⁠ ⁠run.&quot;]" data-hint-touch="[&quot;Drag me the⁠ ⁠carrot.&quot;,&quot;Hold to pick me⁠ ⁠up.&quot;,&quot;Tap and I⁠ ⁠run.&quot;]" data-number="[&quot;You are visitor no.⁠ ⁠{n}&quot;,&quot;to play with⁠ ⁠me.&quot;]" data-number-again="[&quot;No. {n}, you⁠ ⁠again.&quot;]" data-friend="[&quot;It is⁠ ⁠you!&quot;,&quot;Did you bring a⁠ ⁠carrot?&quot;]" data-wary="[&quot;You chased me⁠ ⁠away.&quot;,&quot;A carrot might⁠ ⁠help.&quot;]" data-hide="[&quot;I hide, you⁠ ⁠seek.&quot;,&quot;Three⁠ ⁠times.&quot;,&quot;Look for my⁠ ⁠ears.&quot;]" data-hide-yes="I will seek" data-hide-no="Next time"><div class="o-error r-say"><p></p><div class="o-buttons"><button type="button" class="o-btn" tabindex="-1" data-rabbit-no>Not now</button><button type="button" class="o-btn o-blue" tabindex="-1" data-rabbit-play>Play</button><button type="button" class="o-btn o-blue" tabindex="-1" data-close hidden>OK</button></div></div></template><span hidden data-rabbit-title>ç™½å›¢</span><!-- 老屏幕：整个画面往外鼓、细横纹、干扰条、弧形边框 --><div class="o-screen" aria-hidden="true"><svg width="0" height="0"><filter id="office-bulge" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage preserveAspectRatio="none" result="map"></feImage><feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"></feGaussianBlur><feDisplacementMap in="soft" in2="map" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><div class="o-glass"></div><div class="o-lines"></div><div class="o-sweep"></div><svg class="o-edge"><path fill-rule="evenodd"></path><path></path></svg></div></div><script type="module" src="/z-portfolio-archive/pr-preview/pr-30/assets/OfficeScreen.astro_astro_type_script_index_0_lang.BWTtghCW.js"></script><div class="o-desk" data-desk tabindex="-1"><h1 class="o-title" aria-label="Lucid" style="--dx:365;--dy:108;--dfs:92;--px:16;--py:595;--pfs:44"><span aria-hidden="true" style="--dx:31;--px:77"><b>Lucid</b></span></h1><section class="o-window is-plate" aria-label="01" style="--dx:34;--dy:84;--dw:441;--px:28;--py:104;--pw:334;--dfs:0;--pfs:0" data-kind="plate" data-n="1"><div class="o-bar" data-bar><i></i><b></b><span>01</span><b></b><button type="button" aria-label="Enlarge or restore 01" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 01" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-info" aria-label="002" style="--dx:1010;--dy:310;--dw:384;--px:26;--py:671;--pw:338;--dfs:14;--pfs:13" data-kind="info" data-n="1"><div class="o-bar" data-bar><i></i><b></b><span>002</span><b></b><button type="button" aria-label="Enlarge or restore 002" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 002" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-text" aria-label="Read me" style="--dx:690;--dy:696;--dw:520;--px:30;--py:901;--pw:342;--dfs:32;--pfs:24" data-kind="text" data-n="1"><div class="o-bar" data-bar><i></i><b></b><span>Read me</span><b></b><button type="button" aria-label="Enlarge or restore Read me" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open Read me" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="02" style="--dx:52;--dy:826;--dw:620;--px:60;--py:1101;--pw:300;--dfs:0;--pfs:0" data-kind="plate" data-n="2"><div class="o-bar" data-bar><i></i><b></b><span>02</span><b></b><button type="button" aria-label="Enlarge or restore 02" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 02" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="03" style="--dx:856;--dy:956;--dw:444;--px:14;--py:1358;--pw:340;--dfs:0;--pfs:0" data-kind="plate" data-n="3"><div class="o-bar" data-bar><i></i><b></b><span>03</span><b></b><button type="button" aria-label="Enlarge or restore 03" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 03" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="04" style="--dx:120;--dy:1310;--dw:444;--px:86;--py:1923;--pw:290;--dfs:0;--pfs:0" data-kind="plate" data-n="4"><div class="o-bar" data-bar><i></i><b></b><span>04</span><b></b><button type="button" aria-label="Enlarge or restore 04" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 04" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-text" aria-label="Read me 2" style="--dx:60;--dy:2049;--dw:520;--px:14;--py:2379;--pw:342;--dfs:32;--pfs:24" data-kind="text" data-n="2"><div class="o-bar" data-bar><i></i><b></b><span>Read me 2</span><b></b><button type="button" aria-label="Enlarge or restore Read me 2" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open Read me 2" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="05" style="--dx:500;--dy:2179;--dw:892;--px:14;--py:2579;--pw:340;--dfs:0;--pfs:0" data-kind="plate" data-n="5"><div class="o-bar" data-bar><i></i><b></b><span>05</span><b></b><button type="button" aria-label="Enlarge or restore 05" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 05" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="06" style="--dx:34;--dy:2885;--dw:840;--px:46;--py:2877;--pw:330;--dfs:0;--pfs:0" data-kind="plate" data-n="6"><div class="o-bar" data-bar><i></i><b></b><span>06</span><b></b><button type="button" aria-label="Enlarge or restore 06" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 06" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="07" style="--dx:897;--dy:3015;--dw:454;--px:20;--py:3120;--pw:300;--dfs:0;--pfs:0" data-kind="plate" data-n="7"><div class="o-bar" data-bar><i></i><b></b><span>07</span><b></b><button type="button" aria-label="Enlarge or restore 07" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 07" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="08" style="--dx:150;--dy:3516;--dw:560;--px:60;--py:3615;--pw:300;--dfs:0;--pfs:0" data-kind="plate" data-n="8"><div class="o-bar" data-bar><i></i><b></b><span>08</span><b></b><button type="button" aria-label="Enlarge or restore 08" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 08" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-text" aria-label="Read me 3" style="--dx:640;--dy:3755;--dw:520;--px:34;--py:3841;--pw:342;--dfs:32;--pfs:24" data-kind="text" data-n="3"><div class="o-bar" data-bar><i></i><b></b><span>Read me 3</span><b></b><button type="button" aria-label="Enlarge or restore Read me 3" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open Read me 3" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="09" style="--dx:953;--dy:3978;--dw:319;--px:14;--py:4014;--pw:245;--dfs:0;--pfs:0" data-kind="plate" data-n="9"><div class="o-bar" data-bar><i></i><b></b><span>09</span><b></b><button type="button" aria-label="Enlarge or restore 09" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 09" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-plate" aria-label="10" style="--dx:52;--dy:4108;--dw:620;--px:86;--py:4580;--pw:290;--dfs:0;--pfs:0" data-kind="plate" data-n="10"><div class="o-bar" data-bar><i></i><b></b><span>10</span><b></b><button type="button" aria-label="Enlarge or restore 10" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open 10" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-prev" aria-label="Previous" style="--dx:34;--dy:4732;--dw:470;--px:14;--py:4854;--pw:330;--dfs:34;--pfs:29" data-kind="prev" data-n="1"><div class="o-bar" data-bar><i></i><b></b><span>Previous</span><b></b><button type="button" aria-label="Enlarge or restore Previous" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open Previous" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-next" aria-label="Next" style="--dx:900;--dy:4822;--dw:470;--px:46;--py:5040;--pw:330;--dfs:34;--pfs:29" data-kind="next" data-n="1"><div class="o-bar" data-bar><i></i><b></b><span>Next</span><b></b><button type="button" aria-label="Enlarge or restore Next" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open Next" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-slot" data-slot></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section><section class="o-window is-error" aria-label="Error" style="--dx:1072;--dy:0;--dw:322;--px:52;--py:0;--pw:300;--dfs:14;--pfs:14" data-kind="error" data-n="1" hidden role="alert"><div class="o-bar" data-bar><i></i><b></b><span>Error</span><b></b><button type="button" aria-label="Enlarge or restore Error" aria-pressed="false" data-zoom><i class="z"></i></button><button type="button" aria-label="Roll up or open Error" aria-pressed="false" data-roll><i class="m"></i></button></div><div class="o-body"><div class="o-error"><svg viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true"><path class="o-tri" d="M8 1h1v2h1v2h1v2h1v2h1v2h1v2h1v2H2v-2h1v-2h1V9h1V7h1V5h1V3h1z"></path><path class="o-mark" d="M8 6h1v5H8zM8 12h1v1H8z"></path></svg><p>You may be⁠ ⁠dreaming.</p><div class="o-buttons"><button type="button" class="o-btn" data-answer="rot">Stay asleep</button><button type="button" class="o-btn o-blue" data-answer="keep">Wake up</button></div></div></div><div class="o-grip" data-grip aria-hidden="true"></div></section></div></div><script type="module" src="/z-portfolio-archive/pr-preview/pr-30/assets/OfficeWork.astro_astro_type_script_index_0_lang.C4Nra7qF.js"></script><div class="lm" data-layout-mode><script type="application/json" data-setup>{"lastImage":10,"openingLoop":false,"slug":"lucid","file":"---\nid: \"002\"\ntitle:\n  en: \"Lucid\"\nyear: 2022\ntype: [identity, motion]\ntools: [illustrator, photoshop, after-effects]\nintro:\n  en: \"Identity for a library of dreams that brings people back together after the pandemic.\"\n  zh: \"为一座“梦的图书馆”设计的视觉识别，让人们在疫情之后重新聚到一起。\"\ncover: ../../assets/work/lucid/00.jpg\nopening:\n  image: ../../assets/work/lucid/09.png\n  alt:\n    en: \"Lucid exhibition poster lying in sunlight by a yellow shutter\"\n    zh: \"黄色卷帘门前，阳光下的 Lucid 展览海报\"\n  size: 17\n  phoneSize: 30\n  box: { x: 58, w: 42, top: 0 }\n  phoneBox: { x: 30, w: 70, top: 32 }\n  lines:\n    - { text: \"Lucid\", x: 2.5, y: 22, phoneX: 3, phoneY: 4 }\noffice:\n  popup:\n    text: { en: \"You may be dreaming.\", zh: \"你可能正在做梦。\" }\n    yes: { en: \"Stay asleep\", zh: \"接着睡\" }\n    no: { en: \"Wake up\", zh: \"醒来\" }\n---\n\nimport Bi from '../../components/Bi.astro';\nimport Row from '../../components/Row.astro';\nimport Place from '../../components/Place.astro';\nimport Plate from '../../components/Plate.astro';\n\n\u003cRow top={70} phoneTop={70}>\n  \u003cPlace at=\"1/5\" phone=\"1/12\" align=\"end\">\n    \u003cBi>\n      \u003cFragment slot=\"en\">In Lucid, the library of dreams, our mission is to bring the community back together in this post-epidemic era.\u003c/Fragment>\n      \u003cFragment slot=\"zh\">Lucid 是一座梦的图书馆，希望在后疫情时代让社群重新聚在一起。\u003c/Fragment>\n    \u003c/Bi>\n  \u003c/Place>\n  \u003cPlate src=\"lucid/01\" at=\"5/13\" phone=\"2/13\" phoneShift={30} bleed=\"right\" alt={{ en: \"Pile of white cards with the Lucid logo\", zh: \"一堆印着 Lucid 标志的白色卡片\" }} />\n\u003c/Row>\n\n\u003cRow top={110} phoneTop={70}>\n  \u003cPlate src=\"lucid/05\" at=\"2/5\" phone=\"1/8\" alt={{ en: \"Animated workshop poster with large serif type and thin curved lines\", zh: \"动态工作坊海报，大号衬线字和细曲线\" }} />\n  \u003cPlate src=\"lucid/06\" at=\"6/9\" phone=\"6/13\" shift={130} phoneShift={-60} alt={{ en: \"Animated gift shop poster with repeated lines of type\", zh: \"动态礼品店海报，文字成行重复\" }} />\n  \u003cPlace at=\"9/13\" phone=\"1/11\" phoneShift={50} align=\"center\">\n    \u003cBi>\n      \u003cFragment slot=\"en\">Dreams are the thread that leads people to communicate, explore and learn new ways of artistic expression.\u003c/Fragment>\n      \u003cFragment slot=\"zh\">我们以梦为线索，引导人们交流、探索，学习新的艺术表达方式。\u003c/Fragment>\n    \u003c/Bi>\n  \u003c/Place>\n\u003c/Row>\n\n\u003cRow top={110} phoneTop={80}>\n  \u003cPlate src=\"lucid/03\" at=\"1/13\" phone=\"1/13\" bleed=\"both\" alt={{ en: \"Colourful Lucid stickers piled on grey concrete\", zh: \"灰色水泥上的一堆彩色 Lucid 贴纸\" }} />\n\u003c/Row>\n\n\u003cRow top={0} phoneTop={0}>\n  \u003cPlate src=\"lucid/02\" at=\"1/7\" phone=\"1/12\" shift={90} phoneShift={50} bleed=\"left\" alt={{ en: \"Lucid stationery: cards, bookmark and letterhead\", zh: \"Lucid 的名片、书签和信纸\" }} />\n  \u003cPlate src=\"lucid/08\" at=\"8/12\" phone=\"5/13\" shift={-200} phoneShift={-40} alt={{ en: \"Two exhibition tickets with collage shapes\", zh: \"两张带拼贴图形的展览门票\" }} />\n\u003c/Row>\n\n\u003cRow top={100} phoneTop={70}>\n  \u003cPlate src=\"lucid/04\" at=\"1/10\" phone=\"1/13\" bleed=\"left\" phoneBleed=\"both\" alt={{ en: \"Portrait with coloured shapes next to a workshop poster in a window\", zh: \"带彩色图形的人像，旁边是橱窗里的工作坊海报\" }} />\n\u003c/Row>\n\n\u003cRow top={0} phoneTop={0}>\n  \u003cPlace at=\"5/13\" phone=\"2/13\" shift={50} phoneShift={36}>\n    \u003cBi>\n      \u003cFragment slot=\"en\">We unite people of any age and from any place, with all kinds of dreams.\u003c/Fragment>\n      \u003cFragment slot=\"zh\">我们把不同年龄、不同地方、怀着各种梦的人连接起来。\u003c/Fragment>\n    \u003c/Bi>\n  \u003c/Place>\n\u003c/Row>\n\n\u003cRow top={100} phoneTop={70}>\n  \u003cPlate src=\"lucid/07\" at=\"2/4\" phone=\"1/6\" alt={{ en: \"Membership card with a QR code on a phone\", zh: \"手机上带二维码的会员卡\" }} />\n  \u003cPlate src=\"lucid/10\" at=\"5/13\" phone=\"2/13\" shift={70} phoneShift={30} bleed=\"right\" alt={{ en: \"Row of Library of Dreams posters on a street wall\", zh: \"街边墙上的一排 Library of Dreams 海报\" }} />\n\u003c/Row>\n","front":{"title":{"en":"Lucid"},"year":"2022","type":["identity","motion"],"tools":["illustrator","photoshop","after-effects"],"dimensions":"","client":"","collaborators":[],"recognition":{},"intro":{"en":"Identity for a library of dreams that brings people back together after the pandemic.","zh":"为一座“梦的图书馆”设计的视觉识别，让人们在疫情之后重新聚到一起。"},"openingImage":"lucid/09.png","titleSize":17,"phoneTitleSize":30,"lines":[{"text":"Lucid","x":2.5,"phoneX":3,"y":22,"phoneY":4}]},"lang":"en","otherUrl":"/z-portfolio-archive/pr-preview/pr-30/zh/work/lucid/","text":{"hint":"Drag to move. Pull a side to resize. Double-click to type. Drop images in from your computer.","typing":"Click elsewhere or press Enter when done, Esc to cancel.","copied":"Copied. Paste it to Claude.","removed":"Removed. Undo brings it back.","outdated":"The work file has changed. An unsaved older draft was not loaded.","empty":"Type here","other":"Edit the Chinese","waiting":"Chinese still to edit: {n}","required":"Choose at least one type and one tool.","dropReplace":"Drop to replace this image.","dropAdd":"Drop to add the image here.","dropNo":"The opening is a video and cannot be replaced here.","badImage":"Only JPG, PNG, WebP and AVIF images work here.","replaced":"Image replaced. Undo brings the old one back.","images":"Download new images ({n})","alsoImages":"Copied. Also download the {n} new images and send them together.","downloaded":"Downloaded. Send them to Claude with the work file.","lostImages":"Some new images are not in this browser any more. Add them again.","keyWrong":"This key does not start with github_pat_. Create it from the link above.","keyBad":"The key has expired or is wrong. Create a new one.","keyDenied":"The key cannot edit this repository. Check step 2 and step 3.","keyReady":"Connected. You can save now.","keyGone":"The key is removed from this browser. Delete it on GitHub too if you no longer need it.","saving":"Saving…","saved":"Saved. The preview updates in a few minutes.","savedAlts":"Saved. Ask Claude to write {n} image descriptions before merging.","conflict":"This work has other changes waiting. Continue in the preview of PR {pr}.","stale":"This page is not the latest version. Wait a few minutes and reload. Your draft stays here.","failed":"Not saved. Check the connection and try again. Your draft stays here.","year":"Year","type":"Type","tools":"Tools","dimensions":"Dimensions","client":"Client","collaborators":"Collaborators","recognition":"Recognition"},"labels":{"type":{"identity":"Identity","editorial":"Editorial","social-media":"Social Media","art-direction":"Art Direction","motion":"Motion","product":"Product","web":"Web","art":"Art"},"tools":{"indesign":"InDesign","illustrator":"Illustrator","photoshop":"Photoshop","after-effects":"After Effects","figma":"Figma","capcut":"CapCut","claude":"Claude","blender":"Blender","risograph":"Risograph"}}}</script><button type="button" class="lm-open" data-do="open">Layout</button><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Add image" hidden data-file><div class="lm-stage" hidden></div><form class="lm-info" data-key-panel hidden><h2>Connect to GitHub</h2><p>Saving needs a key from GitHub. It is kept in this browser only, so set it up on your own computer. Do not send it to anyone, Claude included.</p><ol><li>Open this GitHub page. Name, expiry and permissions are already filled in. <a href="https://github.com/settings/personal-access-tokens/new?name=portfolio-layout-mode&amp;description=Save+from+layout+mode&amp;target_name=Z-tfs&amp;expires_in=90&amp;contents=write&amp;pull_requests=write" target="_blank" rel="noreferrer">Create a key</a></li><li>Under Repository access, choose Only select repositories, then portfolio.</li><li>Check that Permissions shows Contents and Pull requests, both Read and write.</li><li>Press Generate token, copy the key and paste it here.</li></ol><label><span>Key</span><input name="key" type="password" autocomplete="off" spellcheck="false" required></label><p role="alert" data-key-note></p><p><button type="submit" class="lm-main">Connect</button><button type="button" data-do="key-forget">Remove the key</button><button type="button" data-do="key-close">Cancel</button></p></form><form class="lm-info" data-info-panel hidden><h2>Work details</h2><label><span>Title EN</span><input name="title.en" required></label><label><span>Title 中</span><input name="title.zh"></label><label><span>Intro EN</span><textarea name="intro.en" rows="3" required></textarea></label><label><span>Intro 中</span><textarea name="intro.zh" rows="3"></textarea></label><label><span>Recognition EN</span><input name="recognition.en"></label><label><span>Recognition 中</span><input name="recognition.zh"></label><label><span>Year</span><input name="year" required pattern="\d{4}(\.\d{2})?" placeholder="2025 / 2025.03"></label><label><span>Dimensions</span><input name="dimensions"></label><label><span>Client</span><input name="client"></label><label><span>Collaborators</span><input name="collaborators"></label><fieldset><legend>Type</legend><label><input type="checkbox" name="type" value="identity">Identity</label><label><input type="checkbox" name="type" value="editorial">Editorial</label><label><input type="checkbox" name="type" value="social-media">Social Media</label><label><input type="checkbox" name="type" value="art-direction">Art Direction</label><label><input type="checkbox" name="type" value="motion">Motion</label><label><input type="checkbox" name="type" value="product">Product</label><label><input type="checkbox" name="type" value="web">Web</label><label><input type="checkbox" name="type" value="art">Art</label></fieldset><fieldset><legend>Tools</legend><label><input type="checkbox" name="tools" value="indesign">InDesign</label><label><input type="checkbox" name="tools" value="illustrator">Illustrator</label><label><input type="checkbox" name="tools" value="photoshop">Photoshop</label><label><input type="checkbox" name="tools" value="after-effects">After Effects</label><label><input type="checkbox" name="tools" value="figma">Figma</label><label><input type="checkbox" name="tools" value="capcut">CapCut</label><label><input type="checkbox" name="tools" value="claude">Claude</label><label><input type="checkbox" name="tools" value="blender">Blender</label><label><input type="checkbox" name="tools" value="risograph">Risograph</label></fieldset><p><button type="submit" class="lm-main">Done</button><button type="button" data-do="cancel">Cancel</button></p></form><div class="lm-bar" role="toolbar" aria-label="Layout" hidden><div><output></output><span class="lm-group" data-for="text"><button type="button" data-do="words">Edit text</button></span><span class="lm-group lm-joined" data-for="text"><button type="button" data-do="size-l">Large</button><button type="button" data-do="size-m">Medium</button><button type="button" data-do="size-s">Small</button></span><span class="lm-group" data-for="plate"><button type="button" data-do="replace">Replace image</button></span><span class="lm-group" data-for="item"><button type="button" data-do="edge">To the edge</button><button type="button" data-do="front">In front</button><button type="button" data-do="up">Move up</button><button type="button" data-do="down">Move down</button><button type="button" data-do="remove">Remove</button></span><span class="lm-group" data-for="line"><button type="button" data-do="line-words">Edit text</button><button type="button" data-do="smaller">Smaller</button><button type="button" data-do="bigger">Bigger</button><button type="button" data-do="replace-opening">Replace opening image</button></span></div><div><span class="lm-group lm-joined lm-size"><button type="button" data-do="desktop">Desktop</button><button type="button" data-do="phone">Phone</button></span><button type="button" data-do="add">Add text</button><button type="button" data-do="add-image">Add image</button><button type="button" data-do="info">Work details</button><button type="button" data-do="follow">Push what is below</button><button type="button" data-do="other" class="lm-push">Edit the Chinese</button><button type="button" data-do="undo">Undo</button><button type="button" data-do="reset">Start over</button><button type="button" data-do="images" hidden></button><button type="button" data-do="copy">Copy the work file</button><button type="button" data-do="key">Key</button><a data-see="preview" target="_blank" rel="noreferrer" hidden>Preview</a><a data-see="pr" target="_blank" rel="noreferrer" hidden>Go and merge</a><button type="button" class="lm-main" data-do="save">Save</button><button type="button" data-do="close">Close</button></div></div></div><script type="module" src="/z-portfolio-archive/pr-preview/pr-30/assets/LayoutMode.astro_astro_type_script_index_0_lang.DzWMPDFY.js"></script><style>
+  .lm {
+    font-family: var(--font-display);
+    font-size: var(--fs-ui);
+    line-height: 1.3;
+  }
+  .lm [hidden],
+  [data-mode='surprise'] .lm,
+  .lm.in-frame {
+    display: none;
+  }
+  .lm button {
+    border: 1px solid var(--text-3);
+    padding: 7px 12px;
+    background: var(--bg);
+    white-space: nowrap;
+  }
+  .lm button.lm-main:disabled {
+    background: var(--bg);
+  }
+  .lm button:disabled {
+    color: var(--text-3);
+    border-color: var(--line);
+    cursor: default;
+  }
+  .lm button[aria-pressed='true'],
+  .lm .lm-main,
+  .lm button:not(:disabled):hover {
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+  }
+  .lm-open {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    z-index: 50;
+  }
+  .lm-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 53;
+    padding: 10px 24px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  /* 上面一排：选中的内容能做什么；下面一排：整个页面的 */
+  .lm-bar > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    min-height: 34px;
+  }
+  .lm-bar > div + div {
+    margin-top: 8px;
+  }
+  .lm-group {
+    display: flex;
+    gap: 8px;
+    margin-right: 12px;
+  }
+  .lm-joined {
+    gap: 0;
+  }
+  .lm-joined button + button {
+    border-left: 0;
+  }
+  .lm-push {
+    margin-left: auto;
+  }
+  .lm output {
+    min-width: 72px;
+    margin-right: 12px;
+    color: var(--text-2);
+  }
+  /* 作品资料 */
+  .lm-info {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 52;
+    width: min(440px, 100%);
+    padding: 24px 24px 140px;
+    overflow-y: auto;
+    background: var(--bg);
+    border-left: 1px solid var(--line);
+  }
+  .lm-info h2 {
+    margin: 0 0 20px;
+    font-size: var(--fs-sub);
+  }
+  .lm-info ol {
+    margin: 0 0 20px;
+    padding-left: 1.4em;
+  }
+  .lm-info li {
+    margin-bottom: 8px;
+  }
+  .lm-info > label {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .lm-info span,
+  .lm-info legend {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0;
+    color: var(--text-2);
+  }
+  .lm-info textarea,
+  .lm-info > label input {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--text-3);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text-1);
+    font: inherit;
+    resize: vertical;
+  }
+  .lm-info fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+  }
+  .lm-info fieldset input {
+    margin: 0 6px 0 0;
+    accent-color: var(--text-1);
+  }
+  /* 手机版：390 宽的小画面 */
+  .lm-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 51;
+    background: var(--bg);
+  }
+  .lm-stage iframe {
+    display: block;
+    width: 392px;
+    height: calc(100% - var(--lm-bar, 100px));
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-block: 0;
+  }
+
+  /* 编辑中的页面 */
+  .lm-on {
+    overflow-anchor: none;
+  }
+  .lm-on .body {
+    position: relative;
+  }
+  .lm-on .row > .place {
+    cursor: move;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .lm-on .row > .place > * {
+    pointer-events: none;
+  }
+  .lm-on .row > .place:hover,
+  .lm-on .row > .place:focus,
+  .lm-on .opening h1 > span:hover,
+  .lm-on .opening h1 > span:focus {
+    outline: 1px solid var(--text-1);
+    outline-offset: 0;
+  }
+  .lm-on .row > .place:focus,
+  .lm-on .opening h1 > span:focus {
+    outline-width: 2px;
+    touch-action: none; /* 手机上：先点选，再拖 */
+  }
+  .lm-on .opening h1 > span {
+    width: fit-content;
+    cursor: move;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+  }
+  /* 正在打字 */
+  .lm-on .row > .place.lm-typing > .bi,
+  .lm-on .opening h1 > span.lm-typing {
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+    pointer-events: auto;
+    outline: none;
+  }
+  .lm-on .row > .place.lm-typing {
+    outline: 2px solid var(--text-1);
+  }
+  .lm-on .lm-typing > .lm-side {
+    display: none;
+  }
+  .lm-on .place > .bi:empty::before {
+    content: attr(data-empty);
+    color: var(--text-3);
+  }
+  /* 从电脑拖图片进来：要替换的图描粗边，要新增的地方画一个框 */
+  .lm-on .lm-target {
+    outline: 4px solid var(--text-1) !important;
+    outline-offset: -4px;
+  }
+  .lm-ghost {
+    position: absolute;
+    z-index: 4;
+    border: 2px solid var(--text-1);
+    pointer-events: none;
+  }
+  /* 平时会停在屏幕上方的文字，编辑时先不停，不然量不准位置 */
+  .lm-on .row > .place.stick {
+    position: relative;
+    top: 0;
+  }
+  .lm-on .row > .place > .lm-side {
+    position: absolute;
+    inset-block: 0;
+    width: 16px;
+    pointer-events: auto;
+    cursor: ew-resize;
+  }
+  .lm-side::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 22px);
+    left: 4px;
+    width: 8px;
+    height: 44px;
+    background: var(--text-1);
+    border: 1px solid var(--bg);
+    opacity: 0;
+  }
+  .place:hover > .lm-side::after,
+  .place:focus > .lm-side::after {
+    opacity: 1;
+  }
+  .lm-side[data-side='left'] {
+    left: 0;
+  }
+  .lm-side[data-side='right'] {
+    right: 0;
+  }
+  /* 文字的把手放在外侧，不压住字 */
+  .bi ~ .lm-side[data-side='left'] {
+    left: -16px;
+  }
+  .bi ~ .lm-side[data-side='right'] {
+    right: -16px;
+  }
+  .lm-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--pad);
+    pointer-events: none;
+  }
+  .lm-grid i {
+    border-inline: 1px solid var(--text-3);
+    opacity: 0.55;
+  }
+
+  @media (max-width: 760px) {
+    .lm-grid {
+      column-gap: 8px;
+    }
+    .lm .lm-size {
+      display: none;
+    }
+    .lm-open {
+      right: 20px;
+      bottom: 20px;
+    }
+    .lm-bar {
+      padding: 8px 10px;
+    }
+    .lm-bar > div,
+    .lm-group {
+      gap: 6px;
+    }
+    .lm-joined {
+      gap: 0;
+    }
+    .lm-group,
+    .lm-push {
+      margin: 0;
+    }
+    .lm-info {
+      padding-bottom: 260px;
+    }
+  }
+</style></main></div></body></html><script type="module" src="/z-portfolio-archive/pr-preview/pr-30/assets/_slug_.astro_astro_type_script_index_0_lang.BNPLuc0h.js"></script>
