@@ -1,0 +1,1 @@
+import{t as e}from"./warm-up.DNPmcUEZ.js";e(document.querySelector(`.prev-next`));
